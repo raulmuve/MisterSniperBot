@@ -6,6 +6,8 @@ from scraping.alineacion import extraer_alineacion_sync, extraer_plantilla_sync
 from scraping.sofascore import extraer_partidos_ultimos_sync
 from scraping.mercado import extraer_mercado_sync
 from utils.logger import logger
+from scraping.clasificacion import extraer_clasificacion_sync
+
 
 from dotenv import load_dotenv
 import os
@@ -70,3 +72,21 @@ def obtener_mercado():
     finally:
         browser.close()
         playwright.stop()
+
+@app.get("/clasificacion")
+def obtener_clasificacion():
+    playwright, browser, page = get_browser()
+    try:
+        print("🌐 URL actual tras login:", page.url)
+        page.screenshot(path="debug_login.png", full_page=True)
+
+        data = extraer_clasificacion_sync(page)
+        return JSONResponse(content=data)
+    except Exception as e:
+        logger.error(f"❌ Error en /clasificacion: {e}")
+        return JSONResponse(content={"error": str(e)}, status_code=500)
+    finally:
+        browser.close()
+        playwright.stop()
+
+

@@ -1,5 +1,6 @@
 # Ignorar entorno virtual
 .venv/
+/venv
 # Ignorar configuraciones locales
 .env
 *.env
@@ -14,3 +15,5 @@ __pycache__/
 ms-playwright/
 # Ignorar archivo de cookies
 session/session.json
+
+web/

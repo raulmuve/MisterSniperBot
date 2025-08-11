@@ -1,3 +1,19 @@
+# Ignorar entorno virtual
 .venv/
+/venv
+# Ignorar configuraciones locales
+.env
+*.env
+# Archivos de logs y temporales
+*.log
 __pycache__/
-*.pyc
+*.py[cod]
+.DS_Store
+# Archivos del sistema
+*.swp
+# Ignorar navegadores descargados por Playwright
+ms-playwright/
+# Ignorar archivo de cookies
+session/session.json
+
+web/
